@@ -416,10 +416,10 @@ body.photobooth-open #booth{display:flex!important;animation:boothIn .5s cubic-b
     <div class="lock-seal" aria-hidden="true"><span>♡</span><i></i></div>
     <p class="scene-kicker">SESUATU UNTUKMU</p>
     <h1 id="lockTitle">Satu kunci kecil,<br>sebelum masuk.</h1>
-    <p class="scene-copy"><em>Tanggal lahirmu, hari dan bulan.</em></p>
+    <p class="scene-copy"><em>Tanggal awal kita bertemu, hari dan bulan.</em></p>
     <form class="code-form" onsubmit="unlockGift(event)">
-      <label class="sr-only" for="birthdayCode">Tanggal lahir dengan format hari dan bulan</label>
-      <input id="birthdayCode" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="DD / MM" aria-describedby="codeError" required>
+      <label class="sr-only" for="birthdayCode">Tanggal pertama kita bertemu dengan format hari dan bulan</label>
+      <input id="birthdayCode" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="hari/bulan" aria-describedby="codeError" required>
       <button class="scene-button" type="submit">Buka kunci <span aria-hidden="true">→</span></button>
       <p class="code-error" id="codeError" aria-live="polite"></p>
     </form>
@@ -636,8 +636,8 @@ body.photobooth-open #booth{display:flex!important;animation:boothIn .5s cubic-b
 </div>
 
 <script>
-/* ===== Kunci tanggal lahir: 4/8, 04/08, 0408 → 4 Agustus ===== */
-const BIRTHDAY_CODE='0408';
+/* ===== Kunci tanggal pertama bertemu: 5/12, 05/12, 0512 → 5 Desember ===== */
+const BIRTHDAY_CODE='0512';
 function normalizeBirthdayCode(value){
   const parts=value.trim().split(/[^0-9]+/).filter(Boolean);
   if(parts.length===2)return parts[0].padStart(2,'0')+parts[1].padStart(2,'0');
